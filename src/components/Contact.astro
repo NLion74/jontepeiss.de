@@ -1,0 +1,11 @@
+---
+import { email } from '../content';
+import Arrow from './Arrow.astro';
+---
+<section id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">Have a project in mind?</h2>
+  <div>
+    <p>I build websites, apps and custom tools. Tell me about your project.</p>
+    <a class="email" href={'mailto:' + email}>{email}<Arrow /></a>
+  </div>
+</section>

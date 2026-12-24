@@ -1,0 +1,42 @@
+---
+import '@fontsource-variable/readex-pro';
+import '../styles/base.css';
+import { email, github } from '../content';
+import Arrow from '../components/Arrow.astro';
+import Experience from '../components/Experience.astro';
+import Projects from '../components/Projects.astro';
+import Contact from '../components/Contact.astro';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#131415" />
+    <title>Jonte Peiss Digital — Freelance Software Developer</title>
+    <meta name="description" content="I'm Jonte, a freelance software developer based in Germany. Explore my work and open-source projects or get in touch about your project." />
+    <link rel="canonical" href="https://jontepeiss.de/" />
+    <link rel="icon" href="/jp.svg" type="image/svg+xml" />
+    <script defer data-domain="jontepeiss.de" src="https://plsbl.de/js/script.js"></script>
+  </head>
+  <body>
+    <header>
+      <img src="/jp.svg" alt="" width="42" height="32" />
+      <a href={'mailto:' + email}>Let's work together<Arrow /></a>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Jonte Peiss <span>Digital<span class="period">.</span></span></h1>
+        <p>Freelance Software Developer <span>based in Germany.</span></p>
+      </div>
+      <Experience />
+      <Projects />
+      <Contact />
+    </main>
+    <footer>
+      <span>© {new Date().getFullYear()} Jonte Peiss Digital</span>
+      <a href={github}>GitHub<Arrow /></a>
+      <a href="https://nlion.nl/">nlion.nl<Arrow /></a>
+    </footer>
+  </body>
+</html>

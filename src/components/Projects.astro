@@ -1,0 +1,33 @@
+---
+import { github, projects } from '../content';
+import Arrow from './Arrow.astro';
+---
+<section class="projects" aria-labelledby="projects-title">
+  <div class="section-intro">
+    <h2 id="projects-title">Selected projects</h2>
+    <p>Open-source apps and tools</p>
+  </div>
+  <div>
+    <ul class="project-list">
+      {projects.map(project => (
+        <li>
+          <a class="title" href={github + '/' + project.repo}>{project.name}<Arrow /></a>
+          <p>{project.description}</p>
+          <div class="project-meta">
+            <span class="language" data-lang={project.language}>{project.language}</span>
+            <a class="stars" href={github + '/' + project.repo} data-project={project.name}
+              aria-label={project.name + ' on GitHub'}>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 2 3.1 6.4 7.1 1-5.1 5 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5.1-5 7.1-1z" />
+              </svg>
+              <span>–</span>
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <a class="all" href={github + '?tab=repositories'}>All projects on GitHub<Arrow /></a>
+  </div>
+</section>
+
+<script src="../github.ts"></script>
