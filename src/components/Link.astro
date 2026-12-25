@@ -1,0 +1,9 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'a'> & { href: string };
+const { href, ...attrs } = Astro.props;
+const external = /^https?:\/\//.test(href);
+---
+<a href={href} {...attrs} target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}><slot /></a>

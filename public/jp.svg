@@ -1,4 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 64">
-  <path fill="#894fff" d="M12 6h25v33c0 12-7 19-18.5 19S0 51 0 39h12.5c0 5 2 7.5 6 7.5s6-2.5 6-7.5V17.5H12z"/>
-  <path fill="#acff18" fill-rule="evenodd" d="M42 6h23c11 0 19 7.5 19 18s-8 18-19 18H55v15H42zm13 11.5v13h9c4.5 0 7-2.5 7-6.5s-2.5-6.5-7-6.5z"/>
+  <g class="letter-j">
+    <path fill="#894fff" d="M9 19h12v28q0 16-16 16H0V52h3q6 0 6-6z" />
+    <circle fill="#acff18" cx="15" cy="8" r="7" />
+  </g>
+  <g class="letter-p" fill="#acff18">
+    <path fill-rule="evenodd" d="M27 19h11v4q4-5 11-5c10 0 17 8 17 18s-7 18-17 18q-6 0-10-4v13H27zm11 17a8 8 0 1 0 16 0 8 8 0 1 0-16 0" />
+  </g>
+  <circle class="dot" fill="#894fff" cx="77" cy="47" r="7" />
 </svg>

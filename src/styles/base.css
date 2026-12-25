@@ -15,7 +15,7 @@
 
 * { box-sizing: border-box; }
 body {
-  width: min(45rem, 100% - clamp(40px, 9vw, 100px));
+  width: min(60rem, 100% - clamp(40px, 9vw, 100px));
   margin: 0 auto;
   padding: clamp(24px, 5vw, 48px) 0 32px;
 }
@@ -37,7 +37,7 @@ a {
   font-weight: 450;
   transition: color .18s, text-decoration-color .18s;
 }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .arrow {
   width: .8em;
   height: .8em;
@@ -60,7 +60,22 @@ footer {
 }
 footer span { margin-right: auto; }
 footer a { color: var(--muted); }
-.intro { padding: clamp(42px, 6vw, 70px) 0; }
+.intro {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 24px;
+  padding: clamp(42px, 6vw, 70px) 0;
+}
+.intro h1 { align-self: end; }
+.portrait {
+  grid-area: 1 / 2 / 3;
+  align-self: center;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 49% 50%;
+  border-radius: 10%;
+}
 .intro p span { white-space: nowrap; }
 .intro p {
   margin-top: 16px;
@@ -152,8 +167,16 @@ li p { grid-column: 1 / -1; }
 }
 .email:hover { text-decoration-color: var(--accent); }
 
+@media (max-width: 40rem) {
+  .intro {
+    column-gap: 4vw;
+    padding-block: clamp(26px, 8vw, 42px);
+  }
+  .intro h1 { font-size: clamp(1.6rem, 8.6vw, 2.8rem); }
+  .intro h1 > span { display: block; }
+  .portrait { width: 36vw; }
+}
 @media (max-width: 34rem) {
-  header img { width: 36px; height: auto; }
   section, #contact { padding-block: 30px; }
   .section-intro { display: block; }
   .section-intro p { margin-top: 8px; }
@@ -162,6 +185,12 @@ li p { grid-column: 1 / -1; }
   .project-list li { row-gap: 6px; }
   footer { gap: 8px 18px; }
   footer span { width: 100%; }
+}
+@media (max-width: 30rem) {
+  .portrait { grid-row: 1; }
+  .intro h1 { align-self: center; }
+  .intro p { grid-column: 1 / -1; }
+  .intro p span { display: block; }
 }
 @media (max-width: 22rem) {
   .project-list li { display: block; }

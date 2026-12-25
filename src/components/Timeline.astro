@@ -1,0 +1,43 @@
+---
+import type { TimelineEntry } from '../content';
+import Arrow from './Arrow.astro';
+import Link from './Link.astro';
+
+interface Props {
+  title: string;
+  entries: TimelineEntry[];
+}
+const { title, entries } = Astro.props;
+const headingId = title.toLowerCase() + '-title';
+
+function formatDate(value: string) {
+  if (value.length === 4) return value;
+  return new Date(value).toLocaleDateString('en-GB', {
+    timeZone: 'UTC',
+    day: value.length === 10 ? 'numeric' : undefined,
+    month: 'long',
+    year: 'numeric',
+  });
+}
+---
+<section aria-labelledby={headingId}>
+  <h2 id={headingId}>{title}</h2>
+  <ol class="timeline">
+    {entries.map(({ name, url, field, start, end, expected }) => (
+      <li>
+        <Link class="title" href={url}>{name}<Arrow /></Link>
+        <p>{field}</p>
+        <span class="dates">
+          {expected !== undefined ? (
+            <>Expected <time datetime={expected}>{formatDate(expected)}</time></>
+          ) : (
+            <>
+              <time datetime={start}>{formatDate(start)}</time>
+              {end !== start && <> - {end ? <time datetime={end}>{formatDate(end)}</time> : 'Present'}</>}
+            </>
+          )}
+        </span>
+      </li>
+    ))}
+  </ol>
+</section>

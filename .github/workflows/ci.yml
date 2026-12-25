@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: deploy
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Build and verify the website
+        run: |
+          npm ci
+          npm run check
+          npm run build
+          test -s dist/index.html
+          test -s dist/jp.svg
+          test -s dist/jonte-peiss.webp
+          test -d dist/_astro
+
+      - name: Initialize the SSH agent
+        uses: webfactory/ssh-agent@v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.DEPLOY_SSHKEY }}
+
+      - name: Scan the host key
+        env:
+          DEPLOY_SERVER: ${{ secrets.DEPLOY_SERVER }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -p "$DEPLOY_PORT" -H "$DEPLOY_SERVER" >> ~/.ssh/known_hosts
+
+      - name: Deploy the website
+        env:
+          DEPLOY_SERVER: ${{ secrets.DEPLOY_SERVER }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_USERNAME: ${{ secrets.DEPLOY_USER }}
+        run: |
+          remote="$DEPLOY_USERNAME@$DEPLOY_SERVER"
+          ssh -o BatchMode=yes -p "$DEPLOY_PORT" "$remote" 'cd /docker/web/web01-nlion && rm -rf -- ./*'
+          sftp -b - -P "$DEPLOY_PORT" "$remote:/docker/web/web01-nlion/" <<'SFTP'
+          put -r dist/*
+          SFTP

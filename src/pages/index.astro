@@ -1,9 +1,11 @@
 ---
 import '@fontsource-variable/readex-pro';
 import '../styles/base.css';
-import { email, github } from '../content';
+import { education, email, experience, github } from '../content';
 import Arrow from '../components/Arrow.astro';
-import Experience from '../components/Experience.astro';
+import Link from '../components/Link.astro';
+import Logo from '../components/Logo.astro';
+import Timeline from '../components/Timeline.astro';
 import Projects from '../components/Projects.astro';
 import Contact from '../components/Contact.astro';
 ---
@@ -13,7 +15,7 @@ import Contact from '../components/Contact.astro';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#131415" />
-    <title>Jonte Peiss Digital — Freelance Software Developer</title>
+    <title>Jonte Peiss Digital - Freelance Software Developer</title>
     <meta name="description" content="I'm Jonte, a freelance software developer based in Germany. Explore my work and open-source projects or get in touch about your project." />
     <link rel="canonical" href="https://jontepeiss.de/" />
     <link rel="icon" href="/jp.svg" type="image/svg+xml" />
@@ -21,22 +23,25 @@ import Contact from '../components/Contact.astro';
   </head>
   <body>
     <header>
-      <img src="/jp.svg" alt="" width="42" height="32" />
+      <Logo />
       <a href={'mailto:' + email}>Let's work together<Arrow /></a>
     </header>
     <main>
       <div class="intro">
         <h1>Jonte Peiss <span>Digital<span class="period">.</span></span></h1>
         <p>Freelance Software Developer <span>based in Germany.</span></p>
+        <img class="portrait" src="/jonte-peiss.webp" alt="Jonte Peiss by a window overlooking the city"
+          width="280" height="350" fetchpriority="high" />
       </div>
-      <Experience />
+      <Timeline title="Experience" entries={experience} />
+      <Timeline title="Education" entries={education} />
       <Projects />
       <Contact />
     </main>
     <footer>
       <span>© {new Date().getFullYear()} Jonte Peiss Digital</span>
-      <a href={github}>GitHub<Arrow /></a>
-      <a href="https://nlion.nl/">nlion.nl<Arrow /></a>
+      <Link href={github}>GitHub<Arrow /></Link>
+      <Link href="https://nlion.nl/">nlion.nl<Arrow /></Link>
     </footer>
   </body>
 </html>
